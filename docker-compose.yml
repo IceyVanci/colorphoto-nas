@@ -1,0 +1,11 @@
+services:
+  colorphoto:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: colorphoto-web
+    ports:
+      # 左侧为容器外端口（宿主机端口），安装时可自行修改
+      # 例如改为 "8080:80" 则通过 http://<IP>:8080 访问
+      - "80:80"
+    restart: unless-stopped

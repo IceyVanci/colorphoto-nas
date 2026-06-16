@@ -1,0 +1,8 @@
+node_modules
+.git
+docs
+*.md
+implementation_plan.md
+.gitignore
+.gitattributes
+docker/.dockerignore
