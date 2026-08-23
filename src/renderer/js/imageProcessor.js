@@ -57,6 +57,7 @@ class ImageProcessor {
       // 导入新图片时重置所有模式的用户自定义位置
       Object.keys(this.modePositions).forEach(mode => {
         this.modePositions[mode].userHasCustom = false;
+        this.modePositions[mode].positions = [];
       });
       this.initBlockPositions();
     }

@@ -356,7 +356,6 @@ async function loadImage(result) {
 
 // 渲染图片
 function renderImage() {
-  imageProcessor.setDisplayMode(appState.displayMode);
   imageProcessor.setEdgePosition(appState.edgePosition);
   imageProcessor.setBlockSize(appState.blockSize);
   imageProcessor.setShowLabel(appState.showLabel);
