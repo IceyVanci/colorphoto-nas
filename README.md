@@ -4,7 +4,7 @@
 
 本项目是 [ColorPhoto](https://github.com/IceyVanci/colorphoto) 的 NAS/Docker 移植版本，从 Electron 桌面应用迁移为纯前端 Web 应用，通过 Docker 容器化部署在 NAS 上，局域网内设备（PC、手机、平板）可通过浏览器访问。
 
-![Version](https://img.shields.io/badge/version-1.09--nas-blue.svg)
+![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Docker](https://img.shields.io/badge/Docker-nginx:alpine-2496ED.svg)
 
@@ -46,10 +46,12 @@
 - PNG：无损导出
 - 自动添加 `_colored` 后缀
 
-### 📱 移动端支持
-- 响应式布局，适配手机和平板
-- 触摸拖拽色块
-- 触摸点击导入图片
+### 📱 移动端独立 UI
+- 手机/平板自动切换到独立布局：**顶栏操作条 + 全宽预览 + 底部色块排序条 + 三档吸附抽屉**
+- 桌面端与移动端是两套 UI，**桌面端界面完全不变**（鼠标用户永远看到原有布局，即使窗口很窄）
+- 色块大小按「图片短边占比」定义，同一台手机上 1200×900 与 4000×3000 的照片色块大小一致
+- 触摸命中容差 22px、拖动高亮反馈、边缘模式触摸提示
+- 可用 `?ui=desktop` / `?ui=mobile` 强制指定界面
 
 ---
 
@@ -70,7 +72,7 @@
 docker load -i colorphoto-web-nas.tar
 
 # 3. 运行容器（端口可自行修改）
-docker run -d -p 80:80 --name colorphoto-web --restart unless-stopped colorphoto-nas-colorphoto:latest
+docker run -d -p 80:80 --name colorphoto-web --restart unless-stopped colorphoto-nas:latest
 
 # 4. 访问
 # http://<NAS的IP地址>
@@ -110,7 +112,7 @@ ports:
 或使用 Docker 命令时指定：
 
 ```bash
-docker run -d -p 9090:80 --name colorphoto-web --restart unless-stopped colorphoto-nas-colorphoto:latest
+docker run -d -p 9090:80 --name colorphoto-web --restart unless-stopped colorphoto-nas:latest
 # 通过 http://<IP>:9090 访问
 ```
 
@@ -143,7 +145,7 @@ docker stop colorphoto-web && docker rm colorphoto-web
 # 更新（重新导入镜像后）
 docker stop colorphoto-web && docker rm colorphoto-web
 docker load -i colorphoto-web-nas.tar
-docker run -d -p 80:80 --name colorphoto-web --restart unless-stopped colorphoto-nas-colorphoto:latest
+docker run -d -p 80:80 --name colorphoto-web --restart unless-stopped colorphoto-nas:latest
 ```
 
 ---

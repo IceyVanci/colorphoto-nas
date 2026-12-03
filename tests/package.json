@@ -1,0 +1,19 @@
+{
+  "name": "colorphoto-nas-smoke",
+  "private": true,
+  "type": "module",
+  "description": "ColorPhoto NAS Edition 冒烟测试（不参与构建与部署）",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "test:colors": "node color-table.mjs",
+    "test:ui": "node ui-mode.unit.mjs",
+    "test:mobile": "node mobile-interaction.unit.mjs",
+    "test:mobile-ui": "node ui-routing.mjs --mobile",
+    "baseline:desktop": "node ui-routing.mjs --baseline .baselines/desktop.json",
+    "baseline:check": "node ui-routing.mjs --compare .baselines/desktop.json",
+    "test": "node color-table.mjs && node ui-mode.unit.mjs && node mobile-interaction.unit.mjs && node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

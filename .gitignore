@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 build/
+.npm-cache/
+tests/.artifacts/
+tests/.baselines/
 
 # Docker image
 colorphoto-web-nas.tar

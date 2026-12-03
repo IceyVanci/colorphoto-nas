@@ -6,3 +6,5 @@ implementation_plan.md
 .gitignore
 .gitattributes
 docker/.dockerignore
+tests
+.npm-cache
